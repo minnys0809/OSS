@@ -13,15 +13,15 @@ X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y
 )
 
-# 기본 머신러닝 모델 학습 (나무 개수: 100개)
-model = RandomForestClassifier(n_estimators=100, random_state=42)
+# 튜닝 머신러닝 모델 학습
+model = RandomForestClassifier(n_estimators=200, max_depth=5, random_state=42)
 model.fit(X_train, y_train)
 
 # 예측 및 정확도 출력
 y_pred = model.predict(X_test)
 accuracy = accuracy_score(y_test, y_pred)
 
-print("=== [1] Random Forest 기본 모델 ===")
+print("=== [2] Hyperparameter 튜닝 모델 ===")
 print(f"학습 정확도: {model.score(X_train, y_train):.4f}")
 print(f"예측 정확도: {accuracy:.4f}\n")
 print("< Classification Report >")
